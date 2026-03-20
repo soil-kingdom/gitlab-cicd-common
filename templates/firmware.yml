@@ -8,14 +8,13 @@ default:
     paths:
       - .cache/pip
       - .cache/platformio
-  before_script:
-    - pip install -U platformio
   tags:
     - gitlab-runner-02-isima
-  
+
 .build:
   stage: 🏗️ build
   script:
+    - pip install -U platformio
     - pio run -e ${PLATFORMIO_ENV}
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
